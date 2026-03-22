@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Suivo – CRM Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #9B6BC5;
+    --purple-light: #D4AAFF;
+    --dark: #0A0010;
+    --warm: #150020;
+    --card: #1C0A2E;
+    --text: #F0E6FF;
+    --muted: #8A6AA0;
+    --green: #4CAF7D;
+    --orange: #C97FE8;
+    --red: #E05555;
+    --border: rgba(155,107,197,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--warm), #2A0045);
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--purple-light);
+    letter-spacing: 1px;
+  }
+
+  .logo span {
+    color: var(--muted);
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    display: block;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .tabs {
+    display: flex;
+    background: var(--warm);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 62px;
+    z-index: 9;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 12px 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .tab.active {
+    color: var(--purple-light);
+    border-bottom: 2px solid var(--purple);
+  }
+
+  .content { padding: 16px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--purple-light);
+    margin-bottom: 16px;
+  }
+
+  .field { margin-bottom: 14px; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus { border-color: var(--purple); }
+  select option { background: var(--card); }
+
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #9B6BC5, #6A2FA0);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-submit:active { opacity: 0.8; }
+
+  .success-msg {
+    background: rgba(76,175,125,0.15);
+    border: 1px solid rgba(76,175,125,0.4);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  .stats-row { display: flex; gap: 10px; margin-bottom: 16px; }
+
+  .stat-card {
+    flex: 1;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--purple-light);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .card-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 4px;
+    padding-right: 24px;
+  }
+
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .tag {
+    background: rgba(155,107,197,0.1);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--purple-light);
+  }
+
+  .tag-neutral { color: var(--muted); background: rgba(255,255,255,0.05); }
+
+  .btn-delete {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(37,211,102,0.12);
+    color: #25D366;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+  }
+
+  .badge:active { opacity: 0.7; }
+  .badge-attente { background: rgba(201,127,232,0.2); color: var(--orange); }
+  .badge-confirme { background: rgba(76,175,125,0.2); color: var(--green); }
+  .badge-venu { background: rgba(155,107,197,0.2); color: var(--purple-light); }
+
+  .search-bar { margin-bottom: 12px; }
+
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active {
+    background: rgba(155,107,197,0.15);
+    border-color: var(--purple);
+    color: var(--purple-light);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+
+  .empty-state .icon { font-size: 46px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; line-height: 1.6; }
+
+  .suivi-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--purple);
+  }
+
+  .suivi-card.urgent { border-left-color: var(--red); }
+  .suivi-card.ok { border-left-color: var(--green); }
+
+  .jours-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+
+  .jours-ok { background: rgba(76,175,125,0.15); color: var(--green); }
+  .jours-moyen { background: rgba(155,107,197,0.15); color: var(--purple-light); }
+  .jours-urgent { background: rgba(224,85,85,0.15); color: var(--red); }
+
+  .notes-field { min-height: 60px; resize: none; }
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Suivo <span>CRM Salon — Brice Digitz</span></div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('nouvelle')">👤 Nouvelle</button>
+  <button class="tab" onclick="showTab('rdv')">📅 RDV</button>
+  <button class="tab" onclick="showTab('suivi')">🔔 Suivi</button>
+</div>
+
+<!-- NOUVELLE CLIENTE -->
+<div id="tab-nouvelle" class="content">
+  <div class="section-title">Nouvelle Cliente</div>
+  <div class="success-msg" id="success-nouvelle">✅ Cliente enregistrée !</div>
+
+  <div class="field">
+    <label>Nom & Prénom</label>
+    <input type="text" id="n-nom" placeholder="Ex: Aminata Diallo">
+  </div>
+  <div class="field">
+    <label>Numéro WhatsApp</label>
+    <input type="tel" id="n-tel" placeholder="Ex: +229 97000000">
+  </div>
+  <div class="field">
+    <label>Service</label>
+    <select id="n-service">
+      <option value="">— Sélectionner —</option>
+      <option>Tresses</option>
+      <option>Coupe</option>
+      <option>Coloration</option>
+      <option>Soin</option>
+      <option>Autre</option>
+    </select>
+  </div>
+  <div class="field">
+    <label>Notes (optionnel)</label>
+    <textarea class="notes-field" id="n-notes" placeholder="Préférences, remarques..."></textarea>
+  </div>
+  <button class="btn-submit" onclick="ajouterCliente()">Enregistrer la cliente</button>
+
+  <div class="divider"></div>
+  <div class="section-title" style="font-size:16px">Clientes enregistrées</div>
+  <div class="search-bar">
+    <input type="text" id="search-nouvelle" placeholder="🔍 Rechercher..." oninput="renderNouvelle()">
+  </div>
+  <div id="liste-nouvelle"></div>
+</div>
+
+<!-- RDV -->
+<div id="tab-rdv" class="content" style="display:none">
+  <div class="section-title">Nouveau RDV</div>
+  <div class="success-msg" id="success-rdv">✅ RDV enregistré !</div>
+
+  <div class="field">
+    <label>Cliente</label>
+    <select id="r-cliente"><option value="">— Choisir une cliente —</option></select>
+  </div>
+  <div class="field">
+    <label>Service</label>
+    <select id="r-service">
+      <option value="">— Sélectionner —</option>
+      <option>Tresses</option>
+      <option>Coupe</option>
+      <option>Coloration</option>
+      <option>Soin</option>
+      <option>Autre</option>
+    </select>
+  </div>
+  <div class="field">
+    <label>Date</label>
+    <input type="date" id="r-date">
+  </div>
+  <div class="field">
+    <label>Heure</label>
+    <input type="time" id="r-heure">
+  </div>
+  <div class="field">
+    <label>Notes (optionnel)</label>
+    <textarea class="notes-field" id="r-notes" placeholder="Précisions..."></textarea>
+  </div>
+  <button class="btn-submit" onclick="ajouterRDV()">Enregistrer le RDV</button>
+
+  <div class="divider"></div>
+  <div class="section-title" style="font-size:16px">Historique RDV</div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilterRDV('tous',this)">Tous</button>
+    <button class="filter-btn" onclick="setFilterRDV('En attente',this)">En attente</button>
+    <button class="filter-btn" onclick="setFilterRDV('Confirmé',this)">Confirmés</button>
+    <button class="filter-btn" onclick="setFilterRDV('Venu',this)">Venus</button>
+  </div>
+  <div id="liste-rdv"></div>
+</div>
+
+<!-- SUIVI -->
+<div id="tab-suivi" class="content" style="display:none">
+  <div class="section-title">Suivi Clientes</div>
+  <div class="stats-row" id="stats-suivi"></div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilterSuivi('tous',this)">Toutes</button>
+    <button class="filter-btn" onclick="setFilterSuivi('urgent',this)">🔴 À relancer</button>
+    <button class="filter-btn" onclick="setFilterSuivi('moyen',this)">🟡 Surveiller</button>
+    <button class="filter-btn" onclick="setFilterSuivi('ok',this)">🟢 Actives</button>
+  </div>
+  <div id="liste-suivi"></div>
+</div>
+
+<script>
+let clientes = JSON.parse(localStorage.getItem('suivo_clientes') || '[]');
+let rdvs = JSON.parse(localStorage.getItem('suivo_rdvs') || '[]');
+let filtreRDV = 'tous';
+let filtreSuivi = 'tous';
+
+function sauvegarder() {
+  localStorage.setItem('suivo_clientes', JSON.stringify(clientes));
+  localStorage.setItem('suivo_rdvs', JSON.stringify(rdvs));
+}
+
+function showTab(tab) {
+  ['nouvelle','rdv','suivi'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach((el,i) => {
+    el.classList.toggle('active', ['nouvelle','rdv','suivi'][i] === tab);
+  });
+  if (tab === 'nouvelle') renderNouvelle();
+  if (tab === 'rdv') { populateClienteSelect(); renderRDV(); }
+  if (tab === 'suivi') renderSuivi();
+}
+
+// --- NOUVELLE CLIENTE ---
+function ajouterCliente() {
+  const nom = document.getElementById('n-nom').value.trim();
+  const tel = document.getElementById('n-tel').value.trim();
+  const service = document.getElementById('n-service').value;
+  const notes = document.getElementById('n-notes').value.trim();
+  if (!nom || !tel || !service) { alert('Remplis : Nom, WhatsApp et Service.'); return; }
+  clientes.unshift({ id: Date.now(), nom, tel, service, notes, dateAjout: new Date().toLocaleDateString('fr-FR') });
+  sauvegarder();
+  document.getElementById('n-nom').value = '';
+  document.getElementById('n-tel').value = '';
+  document.getElementById('n-service').value = '';
+  document.getElementById('n-notes').value = '';
+  showSuccess('success-nouvelle');
+  renderNouvelle();
+}
+
+function supprimerCliente(id) {
+  if (!confirm('Supprimer cette cliente ?')) return;
+  clientes = clientes.filter(c => c.id !== id);
+  rdvs = rdvs.filter(r => r.clienteId !== id);
+  sauvegarder();
+  renderNouvelle();
+}
+
+function renderNouvelle() {
+  const q = (document.getElementById('search-nouvelle').value || '').toLowerCase();
+  const liste = clientes.filter(c => c.nom.toLowerCase().includes(q) || c.tel.includes(q));
+  const el = document.getElementById('liste-nouvelle');
+  if (!liste.length) {
+    el.innerHTML = `<div class="empty-state"><div class="icon">💆‍♀️</div><p>Aucune cliente enregistrée.<br>Commence par en ajouter une !</p></div>`;
+    return;
+  }
+  el.innerHTML = liste.map(c => {
+    const nbRDV = rdvs.filter(r => r.clienteId === c.id).length;
+    const wa = c.tel.replace(/\s/g,'');
+    return `<div class="card">
+      <button class="btn-delete" onclick="supprimerCliente(${c.id})">×</button>
+      <div class="card-name">${c.nom}</div>
+      <div class="card-sub">📱 ${c.tel} · Depuis le ${c.dateAjout}</div>
+      <div class="tags">
+        <span class="tag">✂️ ${c.service}</span>
+        <span class="tag tag-neutral">📅 ${nbRDV} RDV</span>
+      </div>
+      ${c.notes ? `<div style="font-size:12px;color:var(--muted);margin-top:8px">📝 ${c.notes}</div>` : ''}
+      <a class="btn-wa" href="https://wa.me/${wa}" target="_blank">💬 WhatsApp</a>
+    </div>`;
+  }).join('');
+}
+
+// --- RDV ---
+function populateClienteSelect() {
+  const sel = document.getElementById('r-cliente');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">— Choisir une cliente —</option>';
+  clientes.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.id; o.textContent = c.nom;
+    sel.appendChild(o);
+  });
+  sel.value = cur;
+}
+
+function ajouterRDV() {
+  const clienteId = parseInt(document.getElementById('r-cliente').value);
+  const service = document.getElementById('r-service').value;
+  const date = document.getElementById('r-date').value;
+  const heure = document.getElementById('r-heure').value;
+  const notes = document.getElementById('r-notes').value.trim();
+  if (!clienteId || !service || !date) { alert('Remplis : Cliente, Service et Date.'); return; }
+  const c = clientes.find(x => x.id === clienteId);
+  rdvs.unshift({ id: Date.now(), clienteId, clienteNom: c.nom, clienteTel: c.tel, service, date, heure, notes, statut: 'En attente' });
+  sauvegarder();
+  document.getElementById('r-cliente').value = '';
+  document.getElementById('r-service').value = '';
+  document.getElementById('r-date').value = '';
+  document.getElementById('r-heure').value = '';
+  document.getElementById('r-notes').value = '';
+  showSuccess('success-rdv');
+  renderRDV();
+}
+
+function changerStatutRDV(id) {
+  const r = rdvs.find(x => x.id === id);
+  if (!r) return;
+  const ordre = ['En attente','Confirmé','Venu'];
+  r.statut = ordre[(ordre.indexOf(r.statut)+1) % ordre.length];
+  sauvegarder(); renderRDV(); renderSuivi();
+}
+
+function supprimerRDV(id) {
+  if (!confirm('Supprimer ce RDV ?')) return;
+  rdvs = rdvs.filter(r => r.id !== id);
+  sauvegarder(); renderRDV();
+}
+
+function setFilterRDV(val, btn) {
+  filtreRDV = val;
+  document.querySelectorAll('#tab-rdv .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); renderRDV();
+}
+
+function renderRDV() {
+  const liste = rdvs.filter(r => filtreRDV === 'tous' || r.statut === filtreRDV);
+  const el = document.getElementById('liste-rdv');
+  if (!liste.length) {
+    el.innerHTML = `<div class="empty-state"><div class="icon">📅</div><p>Aucun RDV enregistré.</p></div>`;
+    return;
+  }
+  el.innerHTML = liste.map(r => {
+    const bc = r.statut==='En attente'?'badge-attente':r.statut==='Confirmé'?'badge-confirme':'badge-venu';
+    const wa = r.clienteTel.replace(/\s/g,'');
+    return `<div class="card">
+      <button class="btn-delete" onclick="supprimerRDV(${r.id})">×</button>
+      <div class="card-name">${r.clienteNom}</div>
+      <div class="card-sub">📅 ${r.date}${r.heure?' à '+r.heure:''}</div>
+      <div class="tags">
+        <span class="tag">✂️ ${r.service}</span>
+        <button class="badge ${bc}" onclick="changerStatutRDV(${r.id})">${r.statut} ↻</button>
+      </div>
+      ${r.notes?`<div style="font-size:12px;color:var(--muted);margin-top:8px">📝 ${r.notes}</div>`:''}
+      <a class="btn-wa" href="https://wa.me/${wa}" target="_blank">💬 WhatsApp</a>
+    </div>`;
+  }).join('');
+}
+
+// --- SUIVI ---
+function getCat(jours) {
+  if (jours === null) return 'moyen';
+  if (jours >= 30) return 'urgent';
+  if (jours >= 14) return 'moyen';
+  return 'ok';
+}
+
+function setFilterSuivi(val, btn) {
+  filtreSuivi = val;
+  document.querySelectorAll('#tab-suivi .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); renderSuivi();
+}
+
+function renderSuivi() {
+  const today = new Date();
+  const data = clientes.map(c => {
+    const derniers = rdvs.filter(r => r.clienteId===c.id && r.statut==='Venu').sort((a,b)=>new Date(b.date)-new Date(a.date));
+    let jours = null, dernierService = null;
+    if (derniers.length) {
+      jours = Math.floor((today - new Date(derniers[0].date)) / 86400000);
+      dernierService = derniers[0].service;
+    }
+    return { ...c, jours, dernierService, nbRDV: rdvs.filter(r=>r.clienteId===c.id).length };
+  });
+
+  const urgentes = data.filter(c=>getCat(c.jours)==='urgent').length;
+  const actives = data.filter(c=>getCat(c.jours)==='ok').length;
+  const surveiller = data.filter(c=>getCat(c.jours)==='moyen').length;
+
+  document.getElementById('stats-suivi').innerHTML = `
+    <div class="stat-card"><div class="stat-num" style="color:var(--red)">${urgentes}</div><div class="stat-label">À relancer</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--purple-light)">${surveiller}</div><div class="stat-label">Surveiller</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--green)">${actives}</div><div class="stat-label">Actives</div></div>`;
+
+  let liste = filtreSuivi === 'tous' ? data : data.filter(c=>getCat(c.jours)===filtreSuivi);
+  liste.sort((a,b)=>({urgent:0,moyen:1,ok:2})[getCat(a.jours)]-({urgent:0,moyen:1,ok:2})[getCat(b.jours)]);
+
+  const el = document.getElementById('liste-suivi');
+  if (!liste.length) {
+    el.innerHTML = `<div class="empty-state"><div class="icon">🔔</div><p>Aucune cliente dans cette catégorie.</p></div>`;
+    return;
+  }
+
+  el.innerHTML = liste.map(c => {
+    const cat = getCat(c.jours);
+    const cardClass = cat==='urgent'?'urgent':cat==='ok'?'ok':'';
+    const badgeClass = cat==='urgent'?'jours-urgent':cat==='ok'?'jours-ok':'jours-moyen';
+    const joursTexte = c.jours===null?'Jamais venue':c.jours===0?"Venue aujourd'hui":`Venue il y a ${c.jours} jour${c.jours>1?'s':''}`;
+    const msg = encodeURIComponent(`Bonjour ${c.nom.split(' ')[0]} 😊 Ça fait un moment ! On vous réserve un créneau cette semaine ?`);
+    const wa = c.tel.replace(/\s/g,'');
+    return `<div class="suivi-card ${cardClass}">
+      <span class="jours-badge ${badgeClass}">${joursTexte}</span>
+      <div class="card-name">${c.nom}</div>
+      <div class="card-sub">📱 ${c.tel} · ${c.nbRDV} RDV au total</div>
+      ${c.dernierService?`<div class="tags"><span class="tag">✂️ Dernier: ${c.dernierService}</span></div>`:'<div style="font-size:12px;color:var(--muted)">Pas encore de RDV marqué Venu</div>'}
+      <a class="btn-wa" href="https://wa.me/${wa}?text=${msg}" target="_blank">💬 Relancer sur WhatsApp</a>
+    </div>`;
+  }).join('');
+}
+
+function showSuccess(id) {
+  const el = document.getElementById(id);
+  el.style.display = 'block';
+  setTimeout(()=>el.style.display='none', 3000);
+}
+
+renderNouvelle();
+</script>
+</body>
+</html>
